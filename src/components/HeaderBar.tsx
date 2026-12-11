@@ -108,7 +108,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[#DCDCC8] bg-[#FFFDF9]/94 backdrop-blur-md dark:border-[#262D2A] dark:bg-[#161A19]/92">
+      <header className="sticky top-0 z-30 border-b border-[#DCDCC8] bg-[#FFFDF9]/94 backdrop-blur-md dark:border-[#283A34] dark:bg-[#182420]/94">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Left: Logo + Kipu */}
           <button
@@ -338,7 +338,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       {hasData && (
         <nav
           aria-label="Navegación móvil"
-          className="fixed right-0 bottom-0 left-0 z-30 w-full border-t border-[#DCDCC8] bg-[#FFFDF9]/95 backdrop-blur-md md:hidden dark:border-[#262D2A] dark:bg-[#161A19]/95"
+          className="fixed right-0 bottom-0 left-0 z-30 w-full border-t border-[#DCDCC8] bg-[#FFFDF9]/95 backdrop-blur-md md:hidden dark:border-[#283A34] dark:bg-[#182420]/95"
         >
           <div className="grid w-full grid-cols-3">
             {TABS.map((tab) => {

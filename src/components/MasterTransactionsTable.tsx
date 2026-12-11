@@ -141,7 +141,7 @@ export const MasterTransactionsTable: React.FC<
   return (
     <section
       id="tabla-maestra"
-      className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]"
+      className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 shadow-2xs sm:p-6 dark:border-[#283A34] dark:bg-[#182420]"
     >
       {/* Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -304,7 +304,7 @@ export const MasterTransactionsTable: React.FC<
             return (
               <div
                 key={tx.id}
-                className={`rounded-xl border border-[#EFECE6] bg-[#FCFBF9] p-3 dark:border-[#262E2B] dark:bg-[#1C2120] ${
+                className={`rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-3 dark:border-[#2D423B] dark:bg-[#20302B] ${
                   isInternal ? 'opacity-60' : ''
                 }`}
               >

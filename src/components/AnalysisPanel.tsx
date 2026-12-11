@@ -139,9 +139,9 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
   };
 
   return (
-    <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+    <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#283A34] dark:bg-[#182420]">
       {/* Header with Dropdown Selector */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#EAE4D8] pb-4 sm:flex-row sm:items-center dark:border-[#262E2B]">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#EAE4D8] pb-4 sm:flex-row sm:items-center dark:border-[#283A34]">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646B68] dark:text-[#969E9A]">
             Análisis detallado
@@ -381,7 +381,7 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                       key={m.normalizedMerchant}
                       type="button"
                       onClick={() => onFilterSearch(m.merchant)}
-                      className="flex w-full items-center justify-between rounded-xl border border-[#EFECE6] bg-[#FAF9F6] px-4 py-3 text-left transition hover:border-[#D8D5CC] hover:bg-white dark:border-[#262E2B] dark:bg-[#1D2221] dark:hover:border-[#3A4541] dark:hover:bg-[#222826]"
+                      className="flex w-full items-center justify-between rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] px-4 py-3 text-left transition hover:border-[#7BBFA6] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#466B5F] dark:hover:bg-[#253832]"
                     >
                       <div className="flex items-center gap-3">
                         <span className="font-num text-xs font-bold text-[#8A918E] dark:text-[#6E7773]">
@@ -459,7 +459,7 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                       key={item.normalizedMerchant}
                       type="button"
                       onClick={() => onFilterSearch(item.merchant)}
-                      className="group rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-3 text-left transition hover:border-[#D4D0C7] hover:bg-white dark:border-[#262E2B] dark:bg-[#1D2221] dark:hover:border-[#3A4541] dark:hover:bg-[#222826]"
+                      className="group rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-3 text-left transition hover:border-[#7BBFA6] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#466B5F] dark:hover:bg-[#253832]"
                     >
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <div className="flex min-w-0 items-center gap-2">
@@ -569,22 +569,22 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
             ) : (
               <div className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[#E6E4DD] bg-[#FAF9F6] p-4 dark:border-[#28302D] dark:bg-[#1D2221]">
+                  <div className="rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-4 dark:border-[#2D423B] dark:bg-[#20302B]">
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-[#646B68] dark:text-[#969E9A]">
                       Compromiso mensual estimado
                     </p>
-                    <p className="font-num mt-1 text-2xl font-bold text-[#143D32] dark:text-[#86D1B6]">
+                    <p className="font-num mt-1 text-2xl font-bold text-[#2E6F5F] dark:text-[#7BBFA6]">
                       {formatClp(recurring.totalMonthly)}
                       <span className="text-xs font-medium text-[#646B68] dark:text-[#8C9590]">
                         /mes
                       </span>
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E6E4DD] bg-[#FAF9F6] p-4 dark:border-[#28302D] dark:bg-[#1D2221]">
+                  <div className="rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-4 dark:border-[#2D423B] dark:bg-[#20302B]">
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-[#646B68] dark:text-[#969E9A]">
                       Proyección anual (×12)
                     </p>
-                    <p className="font-num mt-1 text-2xl font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
+                    <p className="font-num mt-1 text-2xl font-bold text-[#1F2D28] dark:text-[#F2EFE8]">
                       {formatClp(recurring.totalAnnual)}
                       <span className="text-xs font-medium text-[#646B68] dark:text-[#8C9590]">
                         /año
@@ -602,7 +602,7 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                         key={item.normalizedMerchant}
                         type="button"
                         onClick={() => onFilterSearch(item.merchant)}
-                        className="flex w-full min-w-0 items-start justify-between gap-3 rounded-xl border border-[#EFECE6] bg-white px-4 py-3 text-left transition hover:border-[#D4D0C7] hover:bg-[#FAF9F6] dark:border-[#262E2B] dark:bg-[#1C2120] dark:hover:border-[#3A4541] dark:hover:bg-[#222826]"
+                        className="flex w-full min-w-0 items-start justify-between gap-3 rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] px-4 py-3 text-left transition hover:border-[#7BBFA6] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#466B5F] dark:hover:bg-[#253832]"
                       >
                         <div className="min-w-0 flex-1">
                           <p className="line-clamp-2 text-xs font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">

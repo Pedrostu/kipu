@@ -62,8 +62,8 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
 
   return (
     <section className="space-y-3.5">
-      {/* Hero Card: Balance Neto centrado en cápsula salvia */}
-      <div className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      {/* Hero Card: Balance Neto centrado en superficie verde salvia suave */}
+      <div className="rounded-3xl border border-[#7BBFA6]/50 bg-[#E7F0E4] p-5 shadow-2xs sm:p-6 dark:border-[#2E4D43] dark:bg-[#1D322B]">
         <div className="flex flex-col items-center text-center">
           <span className="text-xs font-medium tracking-wide text-[#5C665E] uppercase dark:text-[#969E9A]">
             Balance neto del período
@@ -122,15 +122,15 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
         </div>
       </div>
 
-      {/* Symmetric 4-Card Grid (2x2 mobile / 4-col desktop), 100% centered, equal height */}
+      {/* Symmetric 4-Card Grid (2x2 mobile / 4-col desktop), paper-beige surface */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {/* 1. Ingresos */}
         <button
           type="button"
           onClick={() => onFilterCategory('ingresos')}
-          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A5A50] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#E6DEC8] bg-[#F7F2EA] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#466B5F] dark:hover:bg-[#253832]"
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A8B7B0]">
             <ArrowDownLeft className="h-3.5 w-3.5 shrink-0 text-[#2E7A6A] dark:text-[#7BBFA6]" />
             Ingresos
           </span>
@@ -143,9 +143,9 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
         <button
           type="button"
           onClick={() => onFilterCategory('ingresos')}
-          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A5A50] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#E6DEC8] bg-[#F7F2EA] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#466B5F] dark:hover:bg-[#253832]"
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A8B7B0]">
             <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#2E6F5F] dark:text-[#B5CC68]" />
             Sueldo
           </span>
@@ -158,9 +158,9 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
         <button
           type="button"
           onClick={() => onFilterType('cargo')}
-          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#C98A6B] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#6A4A3A] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#E6DEC8] bg-[#F7F2EA] p-4 text-center shadow-2xs transition hover:border-[#C98A6B] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#7A5443] dark:hover:bg-[#253832]"
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A8B7B0]">
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C98A6B]" />
             Gastos
           </span>
@@ -173,9 +173,9 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
         <button
           type="button"
           onClick={() => onFilterCategory('transferencias_terceros')}
-          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A5A50] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#E6DEC8] bg-[#F7F2EA] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#EFE8DB] dark:border-[#2D423B] dark:bg-[#20302B] dark:hover:border-[#466B5F] dark:hover:bg-[#253832]"
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A8B7B0]">
             <Send className="h-3.5 w-3.5 shrink-0 text-[#678B65] dark:text-[#A2AB79]" />
             Transferencias
           </span>
@@ -187,7 +187,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
 
       {/* Discreet internal transfers pill */}
       {kpis.movimientosInternosCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#DCDCC8] bg-[#F7F2EA] px-4 py-2.5 text-xs text-[#54615B] dark:border-[#262E2B] dark:bg-[#191E1D] dark:text-[#969E9A]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] px-4 py-2.5 text-xs text-[#54615B] dark:border-[#2D423B] dark:bg-[#20302B] dark:text-[#A8B7B0]">
           <div className="flex items-center gap-2">
             <ArrowRightLeft className="h-3.5 w-3.5 shrink-0 text-[#2E6F5F] dark:text-[#7BBFA6]" />
             <span>

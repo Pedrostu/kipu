@@ -491,7 +491,7 @@ export function App() {
   const hasData = state.rawTransactions.length > 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3EBDF] text-[#1F2D28] dark:bg-[#111513] dark:text-[#F2EFE8]">
+    <div className="flex min-h-screen flex-col bg-[#F3EBDF] text-[#1F2D28] dark:bg-[#111A17] dark:text-[#F2EFE8]">
       <HeaderBar
         activeTab={activeTab}
         hasData={hasData}
@@ -638,7 +638,7 @@ export function App() {
       </main>
 
       {/* Discreet Footer with Privacy Note */}
-      <footer className="hidden border-t border-[#DCDCC8] bg-[#F3EBDF] py-4 md:block dark:border-[#242C29] dark:bg-[#111513]">
+      <footer className="hidden border-t border-[#DCDCC8] bg-[#F3EBDF] py-4 md:block dark:border-[#283A34] dark:bg-[#111A17]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 text-[11px] text-[#66726C] dark:text-[#7E8782]">
           <span className="font-display font-bold text-[#2E6F5F] dark:text-[#7BBFA6]">
             Kipu

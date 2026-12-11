@@ -99,7 +99,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
   return (
     <div className="space-y-5">
       {/* 1. Evolución mensual */}
-      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#283A34] dark:bg-[#182420]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
@@ -189,6 +189,11 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                       contentStyle={tooltipStyle}
                     />
                     <Legend
+                      itemSorter={(item) => {
+                        const order = ['Ingresos', 'Gastos', 'Balance'];
+                        const idx = order.indexOf(String(item.value ?? ''));
+                        return idx === -1 ? 99 : idx;
+                      }}
                       wrapperStyle={{
                         fontSize: '12px',
                         color: isDark ? '#B4BCB8' : '#5C6360',
@@ -259,7 +264,14 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                       ]}
                       contentStyle={tooltipStyle}
                     />
-                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    <Legend
+                      itemSorter={(item) => {
+                        const order = ['Ingresos', 'Gastos', 'Balance'];
+                        const idx = order.indexOf(String(item.value ?? ''));
+                        return idx === -1 ? 99 : idx;
+                      }}
+                      wrapperStyle={{ fontSize: '12px' }}
+                    />
                     <Line
                       type="monotone"
                       dataKey="ingresos"
@@ -338,7 +350,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
       </section>
 
       {/* 2. Comparativa de períodos */}
-      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#283A34] dark:bg-[#182420]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
@@ -397,7 +409,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
         ) : (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-3.5 dark:border-[#262E2B] dark:bg-[#1D2221]">
+              <div className="rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-3.5 dark:border-[#2D423B] dark:bg-[#20302B]">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-[#646B68] dark:text-[#969E9A]">
                   Variación de ingresos
                 </p>
@@ -420,7 +432,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                 )}
               </div>
 
-              <div className="rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-3.5 dark:border-[#262E2B] dark:bg-[#1D2221]">
+              <div className="rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-3.5 dark:border-[#2D423B] dark:bg-[#20302B]">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-[#646B68] dark:text-[#969E9A]">
                   Variación de gastos
                 </p>
@@ -443,7 +455,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                 )}
               </div>
 
-              <div className="rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-3.5 dark:border-[#262E2B] dark:bg-[#1D2221]">
+              <div className="rounded-2xl border border-[#E6DEC8] bg-[#F7F2EA] p-3.5 dark:border-[#2D423B] dark:bg-[#20302B]">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-[#646B68] dark:text-[#969E9A]">
                   Diferencia de balance
                 </p>
@@ -549,7 +561,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
       </section>
 
       {/* 3. Gestor de cartolas subidas */}
-      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#283A34] dark:bg-[#182420]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">

@@ -11,7 +11,7 @@
   }
 
   html.dark {
-    background-color: #111513;
+    background-color: #111a17;
     color: #f2efe8;
     color-scheme: dark;
   }
@@ -22,7 +22,7 @@
   }
 
   html.dark body {
-    background-color: #111513;
+    background-color: #111a17;
     color: #f2efe8;
   }
 
@@ -43,12 +43,12 @@
 }
 
 .sage-capsule {
-  background-color: rgba(123, 191, 166, 0.24);
+  background-color: rgba(123, 191, 166, 0.25);
   border-radius: 12px;
 }
 
 html.dark .sage-capsule {
-  background-color: rgba(123, 191, 166, 0.16);
+  background-color: rgba(123, 191, 166, 0.18);
 }
 
 /* Custom subtle scrollbars */

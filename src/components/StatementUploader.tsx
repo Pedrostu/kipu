@@ -53,10 +53,10 @@ export const StatementUploader: React.FC<StatementUploaderProps> = ({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`rounded-3xl border bg-[#FFFDF9] p-8 text-center transition sm:p-12 dark:bg-[#181C1B] ${
+        className={`rounded-3xl border bg-[#FFFDF9] p-8 text-center transition sm:p-12 dark:bg-[#182420] ${
           isDragging
-            ? 'border-[#2E6F5F] bg-[#E4EDD6]/50 dark:border-[#7BBFA6] dark:bg-[#1C332B]/40'
-            : 'border-[#DCDCC8] shadow-2xs dark:border-[#28302D]'
+            ? 'border-[#2E6F5F] bg-[#E4EDD6]/50 dark:border-[#7BBFA6] dark:bg-[#1D322B]/60'
+            : 'border-[#DCDCC8] shadow-2xs dark:border-[#283A34]'
         }`}
       >
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E4EDD6] text-[#2E6F5F] dark:bg-[#1C332B] dark:text-[#7BBFA6]">
