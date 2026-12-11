@@ -338,9 +338,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       {hasData && (
         <nav
           aria-label="Navegación móvil"
-          className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E6E4DD] bg-white/95 backdrop-blur-md md:hidden dark:border-[#262D2A] dark:bg-[#161A19]/95"
+          className="fixed right-0 bottom-0 left-0 z-30 w-full border-t border-[#E6E4DD] bg-white/95 backdrop-blur-md md:hidden dark:border-[#262D2A] dark:bg-[#161A19]/95"
         >
-          <div className="grid grid-cols-3">
+          <div className="grid w-full grid-cols-3">
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -348,7 +348,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-semibold transition ${
+                  className={`flex w-full min-w-0 flex-col items-center justify-center gap-1 px-1 py-2.5 text-[11px] font-semibold transition ${
                     isActive
                       ? 'text-[#143D32] dark:text-[#9FD6C2]'
                       : 'text-[#747B78] dark:text-[#848D89]'
@@ -363,7 +363,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   >
                     {tab.icon}
                   </span>
-                  <span>{tab.label}</span>
+                  <span className="truncate">{tab.label}</span>
                 </button>
               );
             })}

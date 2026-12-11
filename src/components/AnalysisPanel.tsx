@@ -65,33 +65,33 @@ const VIEW_OPTIONS: Array<{
 }> = [
   {
     key: 'categories',
-    label: 'Distribución y ranking por categoría',
-    subtitle: 'Desglose porcentual y ranking ordenado de mayor a menor gasto',
+    label: 'Por categoría',
+    subtitle: 'Desglose de gastos del período',
   },
   {
     key: 'hormiga',
     label: 'Gastos hormiga',
-    subtitle: 'Pequeños gastos frecuentes y su proyección anual (×12)',
+    subtitle: 'Pequeñas fugas y proyección anual',
   },
   {
     key: 'merchants',
-    label: 'Ranking de comercios (Top 10)',
-    subtitle: 'Dónde gastas más dinero y qué comercios visitas con mayor frecuencia',
+    label: 'Top comercios',
+    subtitle: 'Ranking por monto y visitas',
   },
   {
     key: 'transfers',
-    label: 'Transferencias a terceros',
-    subtitle: 'Envíos salientes agrupados por destinatario',
+    label: 'Transferencias',
+    subtitle: 'Envíos agrupados por destinatario',
   },
   {
     key: 'recurring',
-    label: 'Suscripciones y pagos recurrentes',
-    subtitle: 'Servicios fijos, suscripciones, planes y seguros detectados',
+    label: 'Suscripciones',
+    subtitle: 'Pagos fijos y servicios detectados',
   },
   {
     key: 'weekday',
-    label: 'Flujo de gasto por día de la semana',
-    subtitle: 'Distribución de tus gastos reales de lunes a domingo',
+    label: 'Gasto por día',
+    subtitle: 'Distribución de lunes a domingo',
   },
 ];
 
@@ -266,7 +266,7 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                 </div>
 
                 {/* Horizontal Ranking Bars with visible $ and % */}
-                <div className="space-y-2.5 lg:col-span-7">
+                <div className="min-w-0 space-y-2.5 lg:col-span-7">
                   {breakdown.map((item) => {
                     const widthPct = Math.max(
                       2,
@@ -277,10 +277,10 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                         key={item.category}
                         type="button"
                         onClick={() => onSelectCategory(item.category)}
-                        className="group block w-full rounded-xl px-2.5 py-2 text-left transition hover:bg-[#FAF9F6] dark:hover:bg-[#1E2422]"
+                        className="group block w-full min-w-0 rounded-xl px-2 py-2 text-left transition hover:bg-[#FAF9F6] dark:hover:bg-[#1E2422]"
                       >
-                        <div className="flex items-baseline justify-between gap-2 text-xs">
-                          <div className="flex min-w-0 items-center gap-2">
+                        <div className="flex min-w-0 items-center justify-between gap-2 text-xs">
+                          <div className="flex min-w-0 flex-1 items-center gap-2">
                             <span
                               className="h-2.5 w-2.5 shrink-0 rounded-full"
                               style={{ backgroundColor: item.color }}
@@ -288,15 +288,15 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                             <span className="truncate font-semibold text-[#1A1E1D] group-hover:text-[#143D32] dark:text-[#E8EBE9] dark:group-hover:text-[#86D1B6]">
                               {item.label}
                             </span>
-                            <span className="font-num text-[11px] text-[#7A817E] dark:text-[#848D89]">
+                            <span className="font-num shrink-0 text-xs text-[#7A817E] dark:text-[#848D89]">
                               ({item.count})
                             </span>
                           </div>
-                          <div className="font-num flex shrink-0 items-baseline gap-2.5">
+                          <div className="font-num flex shrink-0 items-center gap-2">
                             <span className="font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
                               {formatClp(item.amount)}
                             </span>
-                            <span className="w-11 text-right text-[11px] font-medium text-[#646B68] dark:text-[#969E9A]">
+                            <span className="w-10 text-right text-[11px] font-medium text-[#646B68] dark:text-[#969E9A]">
                               {item.percentage.toFixed(1)}%
                             </span>
                           </div>
@@ -602,23 +602,23 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                         key={item.normalizedMerchant}
                         type="button"
                         onClick={() => onFilterSearch(item.merchant)}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#EFECE6] bg-white px-4 py-3 text-left transition hover:border-[#D4D0C7] hover:bg-[#FAF9F6] dark:border-[#262E2B] dark:bg-[#1C2120] dark:hover:border-[#3A4541] dark:hover:bg-[#222826]"
+                        className="flex w-full min-w-0 items-start justify-between gap-3 rounded-xl border border-[#EFECE6] bg-white px-4 py-3 text-left transition hover:border-[#D4D0C7] hover:bg-[#FAF9F6] dark:border-[#262E2B] dark:bg-[#1C2120] dark:hover:border-[#3A4541] dark:hover:bg-[#222826]"
                       >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="truncate text-xs font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
-                              {item.merchant}
-                            </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="line-clamp-2 text-xs font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
+                            {item.merchant}
+                          </p>
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             <span
                               className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${catMeta.bgClass} ${catMeta.textClass}`}
                             >
                               {catMeta.shortLabel}
                             </span>
+                            <span className="truncate text-[11px] text-[#747B78] dark:text-[#8E9793]">
+                              {item.reason} · {item.occurrences} cobro
+                              {item.occurrences === 1 ? '' : 's'}
+                            </span>
                           </div>
-                          <p className="mt-0.5 text-[11px] text-[#747B78] dark:text-[#8E9793]">
-                            {item.reason} · {item.occurrences} cobro
-                            {item.occurrences === 1 ? '' : 's'}
-                          </p>
                         </div>
 
                         <div className="font-num shrink-0 text-right">

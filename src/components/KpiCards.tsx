@@ -60,17 +60,6 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
     totalFlow > 0 ? Math.round((kpis.ingresosReales / totalFlow) * 100) : 50;
   const expenseRatio = totalFlow > 0 ? 100 - incomeRatio : 50;
 
-  const incomeSubtext =
-    kpis.ingresosReales === 0
-      ? 'Sin abonos reales'
-      : kpis.otrosIngresos === 0 && kpis.sueldosIngresos > 0
-      ? '100% Sueldo'
-      : kpis.sueldosIngresos > 0
-      ? `Sueldo: ${formatClp(kpis.sueldosIngresos)} · Otros: ${formatClp(
-          kpis.otrosIngresos
-        )}`
-      : `Otros ingresos: ${formatClp(kpis.otrosIngresos)}`;
-
   return (
     <section className="space-y-3">
       {/* Hero Card: Balance Neto + Tasa de Ahorro + Barra de Proporción */}
@@ -160,9 +149,11 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
           <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
             {formatClp(kpis.ingresosReales)}
           </p>
-          <p className="font-num mt-1 truncate text-[11px] text-[#646B68] dark:text-[#8E9793]">
-            {incomeSubtext}
-          </p>
+          {kpis.sueldosIngresos > 0 && (
+            <p className="font-num mt-1 truncate text-[11px] text-[#646B68] dark:text-[#8E9793]">
+              Sueldo: {formatClp(kpis.sueldosIngresos)}
+            </p>
+          )}
         </button>
 
         {/* 2. Gastos reales */}
@@ -180,9 +171,6 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
           <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
             {formatClp(kpis.gastosReales)}
           </p>
-          <p className="font-num mt-1 truncate text-[11px] text-[#646B68] dark:text-[#8E9793]">
-            {kpis.gastosCount} compra{kpis.gastosCount === 1 ? '' : 's'}/pagos
-          </p>
         </button>
 
         {/* 3. Transferencias */}
@@ -199,10 +187,6 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
           </div>
           <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
             {formatClp(kpis.totalTransferenciasTerceros)}
-          </p>
-          <p className="font-num mt-1 truncate text-[11px] text-[#646B68] dark:text-[#8E9793]">
-            {kpis.transferenciasCount} envío
-            {kpis.transferenciasCount === 1 ? '' : 's'} a terceros
           </p>
         </button>
 
@@ -236,15 +220,6 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
           </div>
           <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
             {formatClp(kpis.costosFinancieros)}
-          </p>
-          <p
-            className={`mt-1 truncate text-[11px] ${
-              kpis.costosFinancieros > 0
-                ? 'text-[#786843] dark:text-[#B9A470]'
-                : 'text-[#646B68] dark:text-[#8E9793]'
-            }`}
-          >
-            Intereses, imp. y comisiones
           </p>
         </button>
       </div>
