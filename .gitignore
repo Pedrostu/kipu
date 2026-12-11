@@ -1,0 +1,11 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Archives & editor
+proyecto.zip
+.DS_Store
+.vscode/
+.idea/
