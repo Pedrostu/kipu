@@ -468,10 +468,17 @@ export function App() {
     });
   };
 
-  const jumpToMovimientos = (opts: { category?: string; search?: string }) => {
+  const jumpToMovimientos = (opts: {
+    category?: string;
+    type?: string;
+    search?: string;
+  }) => {
     if (opts.category !== undefined) {
       setCategoryFilter(opts.category);
-      setTypeFilter('all');
+      setTypeFilter(opts.type ?? 'all');
+    } else if (opts.type !== undefined) {
+      setCategoryFilter('all');
+      setTypeFilter(opts.type);
     }
     if (opts.search !== undefined) {
       setSearchQuery(opts.search);
@@ -567,6 +574,9 @@ export function App() {
                   deltas={kpiDeltas}
                   onFilterCategory={(cat) =>
                     jumpToMovimientos({ category: cat, search: '' })
+                  }
+                  onFilterType={(type) =>
+                    jumpToMovimientos({ type, search: '' })
                   }
                 />
 

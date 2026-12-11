@@ -31,11 +31,22 @@ const rawSample: StoredRawTransaction[] = [
 describe('analytics engine', () => {
   const txs = categorizeAllTransactions(rawSample, {}, {});
 
-  it('excludes internal transfers from real income and real expense KPIs', () => {
-    const kpis = computeKpis(txs);
-    expect(kpis.ingresosReales).toBe(1000000);
+  it('excludes internal transfers from real income and real expense KPIs and splits salary vs other income', () => {
+    const txsWithExtraIncome = categorizeAllTransactions(
+      [
+        ...rawSample,
+        { id: '11', statementId: 's1', date: '2026-11-10', rawDescription: 'TRASPASO DE:DEVOLUCION', cargo: 0, abono: 50000 },
+      ],
+      {},
+      {}
+    );
+    const kpis = computeKpis(txsWithExtraIncome);
+    expect(kpis.ingresosReales).toBe(1050000);
+    expect(kpis.sueldosIngresos).toBe(1000000);
+    expect(kpis.otrosIngresos).toBe(50000);
     expect(kpis.gastosReales).toBe(1400 + 1400 + 40000 + 5000 + 20000 + 10000 + 500);
-    expect(kpis.balanceNeto).toBe(1000000 - kpis.gastosReales);
+    expect(kpis.gastosCount).toBe(7);
+    expect(kpis.balanceNeto).toBe(1050000 - kpis.gastosReales);
     expect(kpis.totalTransferenciasTerceros).toBe(30000);
     expect(kpis.transferenciasCount).toBe(2);
     expect(kpis.costosFinancieros).toBe(500);

@@ -8,7 +8,10 @@ import type {
 
 export interface DashboardKpis {
   ingresosReales: number;
+  sueldosIngresos: number;
+  otrosIngresos: number;
   gastosReales: number;
+  gastosCount: number;
   balanceNeto: number;
   savingsRate: number | null;
   totalTransferenciasTerceros: number;
@@ -292,9 +295,15 @@ export function countDistinctMonths(transactions: Transaction[]): number {
   return Math.max(1, months.size);
 }
 
+const SALARY_INCOME_RX =
+  /PAGO\s*:?\s*DE\s+SUELDOS|PAGO\s+DE\s+SUELDO|REMUNERACION|HONORARIOS|\bSUELDO\b/;
+
 export function computeKpis(transactions: Transaction[]): DashboardKpis {
   let ingresosReales = 0;
+  let sueldosIngresos = 0;
+  let otrosIngresos = 0;
   let gastosReales = 0;
+  let gastosCount = 0;
   let totalTransferenciasTerceros = 0;
   let transferenciasCount = 0;
   let costosFinancieros = 0;
@@ -311,8 +320,18 @@ export function computeKpis(transactions: Transaction[]): DashboardKpis {
 
     if (tx.type === 'abono') {
       ingresosReales += tx.amount;
+      const upperDesc = tx.rawDescription
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase();
+      if (SALARY_INCOME_RX.test(upperDesc)) {
+        sueldosIngresos += tx.amount;
+      } else {
+        otrosIngresos += tx.amount;
+      }
     } else {
       gastosReales += tx.amount;
+      gastosCount += 1;
       if (tx.category === 'transferencias_terceros') {
         totalTransferenciasTerceros += tx.amount;
         transferenciasCount += 1;
@@ -329,7 +348,10 @@ export function computeKpis(transactions: Transaction[]): DashboardKpis {
 
   return {
     ingresosReales,
+    sueldosIngresos,
+    otrosIngresos,
     gastosReales,
+    gastosCount,
     balanceNeto,
     savingsRate,
     totalTransferenciasTerceros,

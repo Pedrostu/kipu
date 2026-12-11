@@ -16,7 +16,8 @@ export interface PdfTextItem {
 interface ColumnLayout {
   headerMinY: number;
   fechaX: number;
-  detalleX: number;
+  fechaRight: number;
+  detalleMinX: number;
   sucursalX?: number;
   doctoX?: number;
   minAmountX: number;
@@ -210,10 +211,23 @@ function detectColumnLayout(items: PdfTextItem[]): ColumnLayout | null {
     minAmountX = Math.max(sucursalBounds.right + 4, cargosBounds.left - 18);
   }
 
+  const fechaBandItems = bandItems.filter((it) =>
+    /FECHA|DIA\/MES/.test(norm(it.str))
+  );
+  const fechaRight =
+    fechaBandItems.length > 0
+      ? Math.max(...fechaBandItems.map((f) => f.x + f.width))
+      : fechaItem.x + fechaItem.width;
+
+  // Detail text in Banco de Chile PDFs is left-aligned right after FECHA,
+  // whereas the "DETALLE DE TRANSACCION" header is centered much further right.
+  const detalleMinX = Math.min(detalleItem.x - 24, fechaRight + 2);
+
   return {
     headerMinY,
     fechaX: fechaItem.x,
-    detalleX: detalleItem.x,
+    fechaRight,
+    detalleMinX,
     sucursalX: sucursalBounds?.left,
     doctoX: doctoBounds?.left,
     minAmountX,
@@ -274,9 +288,12 @@ export function parsePdfPagesItems(pages: PdfTextItem[][]): ParsedStatementResul
     );
 
     const rows = groupItemsByY(bodyItems, Y_TOLERANCE);
-    const detalleMaxX = layout.sucursalX
-      ? layout.sucursalX - 6
-      : layout.minAmountX - 6;
+    const sucursalMinX = layout.sucursalX
+      ? Math.max(layout.detalleMinX + 40, layout.sucursalX - 24)
+      : undefined;
+    const detalleMaxX = sucursalMinX
+      ? sucursalMinX - 2
+      : layout.minAmountX - 4;
 
     let lastTx: RawParsedTransaction | null = null;
 
@@ -291,7 +308,7 @@ export function parsePdfPagesItems(pages: PdfTextItem[][]): ParsedStatementResul
 
       const detailItems = row.items.filter(
         (it) =>
-          it.x >= layout.detalleX - 18 &&
+          it.x >= layout.detalleMinX &&
           it.x < detalleMaxX &&
           !(isDateColumn && it === firstItem)
       );
@@ -302,10 +319,10 @@ export function parsePdfPagesItems(pages: PdfTextItem[][]): ParsedStatementResul
         .replace(/\s+/g, ' ')
         .trim();
 
-      const branchItems = layout.sucursalX
+      const branchItems = sucursalMinX
         ? row.items.filter(
             (it) =>
-              it.x >= layout.sucursalX! - 12 &&
+              it.x >= sucursalMinX &&
               it.x < (layout.doctoX ?? layout.minAmountX) - 4
           )
         : [];

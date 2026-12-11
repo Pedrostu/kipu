@@ -123,4 +123,50 @@ describe('pdfParser coordinate-based extraction', () => {
     expect(serialized).not.toContain('jperez@example.com');
     expect(serialized).not.toContain('9988776655');
   });
+
+  it('captures left-aligned detail text even when "DETALLE DE TRANSACCION" header is centered far right', () => {
+    const page: PdfTextItem[] = [
+      item('DESDE : 30/10/2026', 310, 636, 95),
+      item('HASTA : 30/11/2026', 440, 636, 95),
+      // Centered header layout matching real Banco de Chile PDF
+      item('FECHA', 22, 608, 30),
+      item('DIA/MES', 20, 598, 34),
+      item('DETALLE DE TRANSACCION', 125, 605, 110),
+      item('SUCURSAL', 248, 605, 45),
+      item('N° DOCTO', 305, 605, 42),
+      item('MONTO CHEQUES', 360, 608, 70),
+      item('O CARGOS', 370, 598, 50),
+      item('MONTO DEPOSITOS', 445, 608, 75),
+      item('O ABONOS', 458, 598, 50),
+      item('SALDO', 535, 605, 35),
+
+      // Left-aligned description starting at x=60 (well left of header x=125!)
+      item('02/11', 22, 560, 24),
+      item('INTERESES LINEA DE CREDITO', 60, 560, 120),
+      item('OF. CONCEPCION', 225, 560, 65),
+      item('353', 405, 560, 18),
+
+      item('27/11', 22, 545, 24),
+      item('PAGO:DE SUELDOS 0760189928', 60, 545, 130),
+      item('CENTRAL', 225, 545, 40),
+      item('859.231', 475, 545, 35),
+    ];
+
+    const res = parsePdfPagesItems([page]);
+    expect(res.transactions).toHaveLength(2);
+    expect(res.transactions[0]).toMatchObject({
+      date: '2026-11-02',
+      rawDescription: 'INTERESES LINEA DE CREDITO',
+      branch: 'OF. CONCEPCION',
+      cargo: 353,
+      abono: 0,
+    });
+    expect(res.transactions[1]).toMatchObject({
+      date: '2026-11-27',
+      rawDescription: 'PAGO:DE SUELDOS 0760189928',
+      branch: 'CENTRAL',
+      cargo: 0,
+      abono: 859231,
+    });
+  });
 });
