@@ -108,7 +108,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[#E6E4DD] bg-white/92 backdrop-blur-md dark:border-[#262D2A] dark:bg-[#161A19]/92">
+      <header className="sticky top-0 z-30 border-b border-[#DCDCC8] bg-[#FFFDF9]/94 backdrop-blur-md dark:border-[#262D2A] dark:bg-[#161A19]/92">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Left: Logo + Kipu */}
           <button
@@ -116,7 +116,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             onClick={() => onTabChange('resumen')}
             className="flex items-center gap-2.5 text-left focus:outline-none"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#143D32] text-white shadow-2xs dark:bg-[#235C4B]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2E6F5F] text-white shadow-2xs dark:bg-[#2E7A6A]">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -140,7 +140,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 <circle cx="16" cy="15" r="1.8" fill="#E6F0EC" />
               </svg>
             </div>
-            <span className="text-lg font-extrabold tracking-tight text-[#143D32] dark:text-[#E6F0EC]">
+            <span className="font-display text-xl font-extrabold tracking-tight text-[#2E6F5F] dark:text-[#E4EDD6]">
               Kipu
             </span>
           </button>
@@ -149,7 +149,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           {hasData && (
             <nav
               aria-label="Navegación principal"
-              className="hidden items-center gap-1 rounded-xl border border-[#E6E4DD] bg-[#F6F5F1] p-1 md:flex dark:border-[#2A322F] dark:bg-[#111413]"
+              className="hidden items-center gap-1 rounded-2xl border border-[#DCDCC8] bg-[#F7F2EA] p-1 md:flex dark:border-[#2A322F] dark:bg-[#111513]"
             >
               {TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -158,10 +158,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => onTabChange(tab.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                       isActive
-                        ? 'bg-white text-[#143D32] shadow-2xs ring-1 ring-[#E6E4DD] dark:bg-[#202624] dark:text-[#9FD6C2] dark:ring-[#323C38]'
-                        : 'text-[#5C6360] hover:text-[#1A1E1D] dark:text-[#929A96] dark:hover:text-[#F2F1EC]'
+                        ? 'bg-[#FFFDF9] text-[#2E6F5F] shadow-2xs ring-1 ring-[#DCDCC8] dark:bg-[#202624] dark:text-[#7BBFA6] dark:ring-[#323C38]'
+                        : 'text-[#5C665E] hover:text-[#1F2D28] dark:text-[#929A96] dark:hover:text-[#F2EFE8]'
                     }`}
                   >
                     {tab.icon}
@@ -178,7 +178,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               type="button"
               disabled={isParsing}
               onClick={() => uploadInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#143D32] px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#0F2F27] disabled:opacity-60 dark:bg-[#286B56] dark:hover:bg-[#317F66]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2E6F5F] px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#245F53] disabled:opacity-60 dark:bg-[#2E7A6A] dark:hover:bg-[#245F53]"
             >
               {isParsing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -338,7 +338,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       {hasData && (
         <nav
           aria-label="Navegación móvil"
-          className="fixed right-0 bottom-0 left-0 z-30 w-full border-t border-[#E6E4DD] bg-white/95 backdrop-blur-md md:hidden dark:border-[#262D2A] dark:bg-[#161A19]/95"
+          className="fixed right-0 bottom-0 left-0 z-30 w-full border-t border-[#DCDCC8] bg-[#FFFDF9]/95 backdrop-blur-md md:hidden dark:border-[#262D2A] dark:bg-[#161A19]/95"
         >
           <div className="grid w-full grid-cols-3">
             {TABS.map((tab) => {
@@ -350,14 +350,14 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   onClick={() => onTabChange(tab.id)}
                   className={`flex w-full min-w-0 flex-col items-center justify-center gap-1 px-1 py-2.5 text-[11px] font-semibold transition ${
                     isActive
-                      ? 'text-[#143D32] dark:text-[#9FD6C2]'
-                      : 'text-[#747B78] dark:text-[#848D89]'
+                      ? 'text-[#2E6F5F] dark:text-[#7BBFA6]'
+                      : 'text-[#6C7772] dark:text-[#848D89]'
                   }`}
                 >
                   <span
                     className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
                       isActive
-                        ? 'bg-[#E6F0EC] text-[#143D32] dark:bg-[#1C362D] dark:text-[#9FD6C2]'
+                        ? 'bg-[#E4EDD6] text-[#2E6F5F] dark:bg-[#1C362D] dark:text-[#7BBFA6]'
                         : ''
                     }`}
                   >

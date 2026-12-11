@@ -53,13 +53,13 @@ export const StatementUploader: React.FC<StatementUploaderProps> = ({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`rounded-3xl border bg-white p-8 text-center transition sm:p-12 dark:bg-[#181C1B] ${
+        className={`rounded-3xl border bg-[#FFFDF9] p-8 text-center transition sm:p-12 dark:bg-[#181C1B] ${
           isDragging
-            ? 'border-[#143D32] bg-[#E6F0EC]/40 dark:border-[#3A8F73] dark:bg-[#1C332B]/40'
-            : 'border-[#E6E4DD] shadow-2xs dark:border-[#28302D]'
+            ? 'border-[#2E6F5F] bg-[#E4EDD6]/50 dark:border-[#7BBFA6] dark:bg-[#1C332B]/40'
+            : 'border-[#DCDCC8] shadow-2xs dark:border-[#28302D]'
         }`}
       >
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F0EC] text-[#143D32] dark:bg-[#1C332B] dark:text-[#8AD0B6]">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E4EDD6] text-[#2E6F5F] dark:bg-[#1C332B] dark:text-[#7BBFA6]">
           {isParsing ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
@@ -84,7 +84,7 @@ export const StatementUploader: React.FC<StatementUploaderProps> = ({
             type="button"
             disabled={isParsing}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#143D32] px-5 py-2.5 text-sm font-semibold text-white shadow-2xs transition hover:bg-[#0F2F27] disabled:opacity-60 dark:bg-[#286B56] dark:hover:bg-[#317F66]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#2E6F5F] px-5 py-2.5 text-sm font-semibold text-white shadow-2xs transition hover:bg-[#245F53] disabled:opacity-60 dark:bg-[#2E7A6A] dark:hover:bg-[#245F53]"
           >
             <UploadCloud className="h-4 w-4" />
             {isParsing ? 'Procesando cartola...' : 'Subir Excel o PDF'}
@@ -94,9 +94,9 @@ export const StatementUploader: React.FC<StatementUploaderProps> = ({
             type="button"
             disabled={isParsing}
             onClick={onLoadSample}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#D8D5CC] bg-[#F6F5F1] px-5 py-2.5 text-sm font-semibold text-[#1A1E1D] transition hover:bg-[#ECEAE3] disabled:opacity-60 dark:border-[#323B38] dark:bg-[#202624] dark:text-[#E8EBE9] dark:hover:bg-[#28302D]"
+            className="inline-flex items-center gap-2 rounded-2xl border border-[#DCDCC8] bg-[#F7F2EA] px-5 py-2.5 text-sm font-semibold text-[#1F2D28] transition hover:bg-[#EDE6D8] disabled:opacity-60 dark:border-[#323B38] dark:bg-[#202624] dark:text-[#E8EBE9] dark:hover:bg-[#28302D]"
           >
-            <Database className="h-4 w-4 text-[#143D32] dark:text-[#8AD0B6]" />
+            <Database className="h-4 w-4 text-[#2E6F5F] dark:text-[#7BBFA6]" />
             Cargar datos de ejemplo
           </button>
         </div>

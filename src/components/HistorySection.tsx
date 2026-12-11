@@ -99,7 +99,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
   return (
     <div className="space-y-5">
       {/* 1. Evolución mensual */}
-      <section className="rounded-2xl border border-[#E6E4DD] bg-white p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
@@ -197,22 +197,22 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                     <Bar
                       dataKey="ingresos"
                       name="Ingresos"
-                      fill={isDark ? '#2E8B6B' : '#1E6B52'}
-                      radius={[5, 5, 0, 0]}
+                      fill="#2E7A6A"
+                      radius={[6, 6, 0, 0]}
                       barSize={24}
                     />
                     <Bar
                       dataKey="gastos"
                       name="Gastos"
-                      fill={isDark ? '#CC6D60' : '#B85C4F'}
-                      radius={[5, 5, 0, 0]}
+                      fill="#C98A6B"
+                      radius={[6, 6, 0, 0]}
                       barSize={24}
                     />
                     <Bar
                       dataKey="balance"
                       name="Balance"
-                      fill={isDark ? '#4E8CA3' : '#2B5B6C'}
-                      radius={[5, 5, 0, 0]}
+                      fill="#5DB8B2"
+                      radius={[6, 6, 0, 0]}
                       barSize={24}
                     />
                   </BarChart>
@@ -338,7 +338,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
       </section>
 
       {/* 2. Comparativa de períodos */}
-      <section className="rounded-2xl border border-[#E6E4DD] bg-white p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">
@@ -549,7 +549,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
       </section>
 
       {/* 3. Gestor de cartolas subidas */}
-      <section className="rounded-2xl border border-[#E6E4DD] bg-white p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+      <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1A1E1D] dark:text-[#F2F1EC]">

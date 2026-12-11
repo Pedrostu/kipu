@@ -491,7 +491,7 @@ export function App() {
   const hasData = state.rawTransactions.length > 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F5F1] text-[#1A1E1D] dark:bg-[#111413] dark:text-[#F2F1EC]">
+    <div className="flex min-h-screen flex-col bg-[#F3EBDF] text-[#1F2D28] dark:bg-[#111513] dark:text-[#F2EFE8]">
       <HeaderBar
         activeTab={activeTab}
         hasData={hasData}
@@ -538,12 +538,12 @@ export function App() {
 
                 {/* Period Selector */}
                 <div className="relative flex items-center">
-                  <Calendar className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#143D32] dark:text-[#86D1B6]" />
+                  <Calendar className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#2E6F5F] dark:text-[#7BBFA6]" />
                   <select
                     aria-label="Seleccionar período"
                     value={resolvedPeriod}
                     onChange={(e) => setSelectedPeriod(e.target.value)}
-                    className="h-10 appearance-none rounded-xl border border-[#D8D5CC] bg-white py-0 pr-9 pl-9 text-xs leading-normal font-semibold text-[#1A1E1D] shadow-2xs transition hover:border-[#143D32] focus:border-[#143D32] focus:outline-none dark:border-[#323B38] dark:bg-[#181C1B] dark:text-[#F2F1EC] dark:hover:border-[#3A8F73] dark:focus:border-[#3A8F73]"
+                    className="h-10 appearance-none rounded-2xl border border-[#DCDCC8] bg-[#FFFDF9] py-0 pr-9 pl-9 text-xs leading-normal font-semibold text-[#1F2D28] shadow-2xs transition hover:border-[#2E6F5F] focus:border-[#2E6F5F] focus:outline-none dark:border-[#323B38] dark:bg-[#181C1B] dark:text-[#F2EFE8] dark:hover:border-[#7BBFA6] dark:focus:border-[#7BBFA6]"
                   >
                     {availableMonths.map((ym) => (
                       <option
@@ -638,13 +638,13 @@ export function App() {
       </main>
 
       {/* Discreet Footer with Privacy Note */}
-      <footer className="hidden border-t border-[#E6E4DD] bg-[#F6F5F1] py-4 md:block dark:border-[#242C29] dark:bg-[#111413]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 text-[11px] text-[#787F7C] dark:text-[#7E8782]">
-          <span className="font-semibold text-[#5C6360] dark:text-[#969E9A]">
+      <footer className="hidden border-t border-[#DCDCC8] bg-[#F3EBDF] py-4 md:block dark:border-[#242C29] dark:bg-[#111513]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 text-[11px] text-[#66726C] dark:text-[#7E8782]">
+          <span className="font-display font-bold text-[#2E6F5F] dark:text-[#7BBFA6]">
             Kipu
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Lock className="h-3 w-3 text-[#143D32] dark:text-[#86D1B6]" />
+            <Lock className="h-3 w-3 text-[#2E6F5F] dark:text-[#7BBFA6]" />
             Procesamiento 100% local en tu navegador · Tus datos y cartolas nunca se envían a un servidor
           </span>
         </div>

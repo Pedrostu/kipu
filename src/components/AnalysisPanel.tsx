@@ -130,18 +130,18 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
   const peakDay = weekdayFlow.find((d) => d.isPeak);
 
   const tooltipStyle = {
-    borderRadius: '12px',
-    border: isDark ? '1px solid #2D3633' : '1px solid #E6E4DD',
-    backgroundColor: isDark ? '#1D2321' : '#FFFFFF',
-    color: isDark ? '#F2F1EC' : '#1A1E1D',
+    borderRadius: '14px',
+    border: isDark ? '1px solid #2D3633' : '1px solid #DCDCC8',
+    backgroundColor: isDark ? '#1D2321' : '#FFFDF9',
+    color: isDark ? '#F2EFE8' : '#1F2D28',
     fontSize: '12px',
-    fontFamily: '"JetBrains Mono", monospace',
+    fontFamily: '"League Spartan", "Jost", sans-serif',
   };
 
   return (
-    <section className="rounded-2xl border border-[#E6E4DD] bg-white p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+    <section className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
       {/* Header with Dropdown Selector */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#EFECE6] pb-4 sm:flex-row sm:items-center dark:border-[#262E2B]">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#EAE4D8] pb-4 sm:flex-row sm:items-center dark:border-[#262E2B]">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646B68] dark:text-[#969E9A]">
             Análisis detallado
@@ -702,18 +702,16 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
                     contentStyle={tooltipStyle}
                     itemStyle={{ color: isDark ? '#F2F1EC' : '#1A1E1D' }}
                   />
-                  <Bar dataKey="totalAmount" radius={[6, 6, 0, 0]} barSize={36}>
+                  <Bar dataKey="totalAmount" radius={[8, 8, 0, 0]} barSize={36}>
                     {weekdayFlow.map((entry) => (
                       <Cell
                         key={entry.shortLabel}
                         fill={
                           entry.isPeak
-                            ? isDark
-                              ? '#2E7D63'
-                              : '#143D32'
+                            ? '#2E7A6A'
                             : isDark
-                            ? '#3B4843'
-                            : '#B7C5BF'
+                            ? '#3D564E'
+                            : '#7BBFA6'
                         }
                       />
                     ))}

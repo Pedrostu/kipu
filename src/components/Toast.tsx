@@ -26,7 +26,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
   const isSuccess = toast.tone === 'success';
 
   return (
-    <div className="fixed right-4 bottom-20 z-50 max-w-md rounded-2xl border border-[#2B4E44] bg-[#143D32] px-4 py-3 text-white shadow-xl md:bottom-5">
+    <div className="fixed right-4 bottom-20 z-50 max-w-md rounded-2xl border border-[#245F53] bg-[#2E6F5F] px-4 py-3 text-white shadow-xl md:bottom-5">
       <div className="flex items-start gap-3">
         <div className="mt-0.5 shrink-0">
           {isSuccess ? (

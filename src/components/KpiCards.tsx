@@ -1,9 +1,9 @@
 import React from 'react';
 import {
-  AlertCircle,
   ArrowDownLeft,
   ArrowRightLeft,
   ArrowUpRight,
+  Briefcase,
   Send,
   TrendingDown,
   TrendingUp,
@@ -30,18 +30,18 @@ const DeltaBadge: React.FC<{
 
   return (
     <span
-      className={`font-num inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+      className={`font-num inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
         Math.abs(pct) < 0.2
-          ? 'bg-[#F0EFEA] text-[#5C6360] dark:bg-[#242A28] dark:text-[#A0A7A3]'
+          ? 'bg-[#F0ECE2] text-[#5C665E] dark:bg-[#242A28] dark:text-[#A0A7A3]'
           : isGood
-          ? 'bg-[#E6F0EC] text-[#143D32] dark:bg-[#19332A] dark:text-[#86D1B6]'
-          : 'bg-[#F8ECEA] text-[#8C3D32] dark:bg-[#311F1D] dark:text-[#E5988D]'
+          ? 'bg-[#E4EDD6] text-[#245F53] dark:bg-[#19332A] dark:text-[#8DD1BD]'
+          : 'bg-[#F8EEE8] text-[#8C5236] dark:bg-[#31211B] dark:text-[#E5B095]'
       }`}
     >
       {isUp ? (
-        <TrendingUp className="h-2.5 w-2.5" />
+        <TrendingUp className="h-3 w-3" />
       ) : (
-        <TrendingDown className="h-2.5 w-2.5" />
+        <TrendingDown className="h-3 w-3" />
       )}
       {absFormatted} vs {prevLabel}
     </span>
@@ -61,181 +61,142 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
   const expenseRatio = totalFlow > 0 ? 100 - incomeRatio : 50;
 
   return (
-    <section className="space-y-3">
-      {/* Hero Card: Balance Neto + Tasa de Ahorro + Barra de Proporción */}
-      <div className="rounded-2xl border border-[#E6E4DD] bg-white p-4 shadow-2xs sm:p-5 dark:border-[#28302D] dark:bg-[#181C1B]">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646B68] dark:text-[#969E9A]">
-              Balance neto del período
-            </span>
-            <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
-              <p
-                className={`font-num text-2xl font-extrabold tracking-tight sm:text-3xl ${
-                  isPositiveBalance
-                    ? 'text-[#143D32] dark:text-[#86D1B6]'
-                    : 'text-[#8C3D32] dark:text-[#E5988D]'
-                }`}
-              >
-                {kpis.balanceNeto > 0 ? '+' : ''}
-                {formatClp(kpis.balanceNeto)}
-              </p>
-              <DeltaBadge
-                pct={deltas.balancePct}
-                prevLabel={deltas.previousMonthLabel}
-              />
-            </div>
+    <section className="space-y-3.5">
+      {/* Hero Card: Balance Neto centrado en cápsula salvia */}
+      <div className="rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-5 shadow-2xs sm:p-6 dark:border-[#28302D] dark:bg-[#181C1B]">
+        <div className="flex flex-col items-center text-center">
+          <span className="text-xs font-medium tracking-wide text-[#5C665E] uppercase dark:text-[#969E9A]">
+            Balance neto del período
+          </span>
+
+          <div className="sage-capsule mt-2.5 inline-flex items-center justify-center px-5 py-2">
+            <p
+              className={`font-num text-3xl font-extrabold tracking-tight sm:text-4xl ${
+                isPositiveBalance
+                  ? 'text-[#245F53] dark:text-[#8DD1BD]'
+                  : 'text-[#8C5236] dark:text-[#E5B095]'
+              }`}
+            >
+              {kpis.balanceNeto > 0 ? '+' : ''}
+              {formatClp(kpis.balanceNeto)}
+            </p>
           </div>
 
-          {kpis.savingsRate !== null && (
-            <div className="rounded-xl border border-[#E6E4DD] bg-[#FAF9F6] px-3 py-2 text-right dark:border-[#2A322F] dark:bg-[#1D2221]">
-              <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#747B78] dark:text-[#8C9590]">
-                Tasa de ahorro
+          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+            {kpis.savingsRate !== null && (
+              <span className="font-num inline-flex items-center rounded-full bg-[#E4EDD6] px-3 py-0.5 text-xs font-semibold text-[#245F53] dark:bg-[#1C332B] dark:text-[#8DD1BD]">
+                Ahorro {kpis.savingsRate.toFixed(1)}%
               </span>
-              <span
-                className={`font-num text-sm font-bold ${
-                  kpis.savingsRate >= 0
-                    ? 'text-[#143D32] dark:text-[#86D1B6]'
-                    : 'text-[#8C3D32] dark:text-[#E5988D]'
-                }`}
-              >
-                {kpis.savingsRate.toFixed(1)}%
-              </span>
-            </div>
-          )}
+            )}
+            <DeltaBadge
+              pct={deltas.balancePct}
+              prevLabel={deltas.previousMonthLabel}
+            />
+          </div>
         </div>
 
-        {/* Thin proportion bar: Ingresos vs Gastos */}
-        <div className="mt-3.5">
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#EFECE6] dark:bg-[#242A28]">
+        {/* Thin proportion bar: Ingresos (#2E7A6A) vs Gastos (#C98A6B) */}
+        <div className="mt-5">
+          <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#EFECE3] dark:bg-[#242A28]">
             <div
-              className="h-full bg-[#1E6B52] transition-all dark:bg-[#2E8B6B]"
+              className="h-full bg-[#2E7A6A] transition-all"
               style={{ width: `${incomeRatio}%` }}
               title={`Ingresos: ${incomeRatio}%`}
             />
             <div
-              className="h-full bg-[#B85C4F] transition-all dark:bg-[#CC6D60]"
+              className="h-full bg-[#C98A6B] transition-all"
               style={{ width: `${expenseRatio}%` }}
               title={`Gastos: ${expenseRatio}%`}
             />
           </div>
-          <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#747B78] dark:text-[#8C9590]">
+          <div className="mt-1.5 flex items-center justify-between text-[11px] font-medium text-[#646E68] dark:text-[#8C9590]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1E6B52] dark:bg-[#2E8B6B]" />
+              <span className="h-2 w-2 rounded-full bg-[#2E7A6A]" />
               Ingresos ({incomeRatio}%)
             </span>
             <span className="inline-flex items-center gap-1.5">
               Gastos ({expenseRatio}%)
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B85C4F] dark:bg-[#CC6D60]" />
+              <span className="h-2 w-2 rounded-full bg-[#C98A6B]" />
             </span>
           </div>
         </div>
       </div>
 
-      {/* Compact 2x2 Mobile / 4-Col Desktop Metric Grid */}
+      {/* Symmetric 4-Card Grid (2x2 mobile / 4-col desktop), 100% centered, equal height */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {/* 1. Ingresos reales */}
+        {/* 1. Ingresos */}
         <button
           type="button"
           onClick={() => onFilterCategory('ingresos')}
-          className="flex flex-col justify-between rounded-2xl border border-[#E6E4DD] bg-white p-3.5 text-left shadow-2xs transition hover:border-[#C7C3B8] hover:bg-[#FCFBF9] sm:p-4 dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A4541] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A5A50] dark:hover:bg-[#1D2221]"
         >
-          <div className="flex items-center justify-between gap-1.5">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#5C6360] dark:text-[#969E9A]">
-              <ArrowDownLeft className="h-3.5 w-3.5 shrink-0 text-[#1E6B52] dark:text-[#86D1B6]" />
-              Ingresos reales
-            </span>
-          </div>
-          <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+            <ArrowDownLeft className="h-3.5 w-3.5 shrink-0 text-[#2E7A6A] dark:text-[#7BBFA6]" />
+            Ingresos
+          </span>
+          <span className="sage-capsule font-num mt-2.5 inline-block px-3 py-1.5 text-lg font-bold tracking-tight text-[#1F2D28] sm:text-xl dark:text-[#F2EFE8]">
             {formatClp(kpis.ingresosReales)}
-          </p>
-          {kpis.sueldosIngresos > 0 && (
-            <p className="font-num mt-1 truncate text-[11px] text-[#646B68] dark:text-[#8E9793]">
-              Sueldo: {formatClp(kpis.sueldosIngresos)}
-            </p>
-          )}
+          </span>
         </button>
 
-        {/* 2. Gastos reales */}
+        {/* 2. Sueldo */}
+        <button
+          type="button"
+          onClick={() => onFilterCategory('ingresos')}
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A5A50] dark:hover:bg-[#1D2221]"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+            <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#2E6F5F] dark:text-[#B5CC68]" />
+            Sueldo
+          </span>
+          <span className="sage-capsule font-num mt-2.5 inline-block px-3 py-1.5 text-lg font-bold tracking-tight text-[#1F2D28] sm:text-xl dark:text-[#F2EFE8]">
+            {formatClp(kpis.sueldosIngresos)}
+          </span>
+        </button>
+
+        {/* 3. Gastos */}
         <button
           type="button"
           onClick={() => onFilterType('cargo')}
-          className="flex flex-col justify-between rounded-2xl border border-[#E6E4DD] bg-white p-3.5 text-left shadow-2xs transition hover:border-[#C7C3B8] hover:bg-[#FCFBF9] sm:p-4 dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A4541] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#C98A6B] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#6A4A3A] dark:hover:bg-[#1D2221]"
         >
-          <div className="flex items-center justify-between gap-1.5">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#5C6360] dark:text-[#969E9A]">
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#B85C4F] dark:text-[#E5988D]" />
-              Gastos reales
-            </span>
-          </div>
-          <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C98A6B]" />
+            Gastos
+          </span>
+          <span className="sage-capsule font-num mt-2.5 inline-block px-3 py-1.5 text-lg font-bold tracking-tight text-[#1F2D28] sm:text-xl dark:text-[#F2EFE8]">
             {formatClp(kpis.gastosReales)}
-          </p>
+          </span>
         </button>
 
-        {/* 3. Transferencias */}
+        {/* 4. Transferencias */}
         <button
           type="button"
           onClick={() => onFilterCategory('transferencias_terceros')}
-          className="flex flex-col justify-between rounded-2xl border border-[#E6E4DD] bg-white p-3.5 text-left shadow-2xs transition hover:border-[#C7C3B8] hover:bg-[#FCFBF9] sm:p-4 dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A4541] dark:hover:bg-[#1D2221]"
+          className="flex flex-col items-center justify-center rounded-3xl border border-[#DCDCC8] bg-[#FFFDF9] p-4 text-center shadow-2xs transition hover:border-[#7BBFA6] hover:bg-[#FAF7F0] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:border-[#3A5A50] dark:hover:bg-[#1D2221]"
         >
-          <div className="flex items-center justify-between gap-1.5">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#5C6360] dark:text-[#969E9A]">
-              <Send className="h-3.5 w-3.5 shrink-0 text-[#4A5568] dark:text-[#B5BFC9]" />
-              Transferencias
-            </span>
-          </div>
-          <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5B55] dark:text-[#A4ADA8]">
+            <Send className="h-3.5 w-3.5 shrink-0 text-[#678B65] dark:text-[#A2AB79]" />
+            Transferencias
+          </span>
+          <span className="sage-capsule font-num mt-2.5 inline-block px-3 py-1.5 text-lg font-bold tracking-tight text-[#1F2D28] sm:text-xl dark:text-[#F2EFE8]">
             {formatClp(kpis.totalTransferenciasTerceros)}
-          </p>
-        </button>
-
-        {/* 4. Costos financieros */}
-        <button
-          type="button"
-          onClick={() => onFilterCategory('costos_financieros')}
-          className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left shadow-2xs transition sm:p-4 ${
-            kpis.costosFinancieros > 0
-              ? 'border-[#E4D7B8] bg-[#FAF6EC] hover:bg-[#F5EFE0] dark:border-[#4A3E24] dark:bg-[#241F14] dark:hover:bg-[#2C2618]'
-              : 'border-[#E6E4DD] bg-white hover:bg-[#FCFBF9] dark:border-[#28302D] dark:bg-[#181C1B] dark:hover:bg-[#1D2221]'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-1.5">
-            <span
-              className={`flex items-center gap-1.5 text-[11px] font-semibold ${
-                kpis.costosFinancieros > 0
-                  ? 'text-[#6B5A34] dark:text-[#DFC178]'
-                  : 'text-[#5C6360] dark:text-[#969E9A]'
-              }`}
-            >
-              <AlertCircle
-                className={`h-3.5 w-3.5 shrink-0 ${
-                  kpis.costosFinancieros > 0
-                    ? 'text-[#A6853C] dark:text-[#DFC178]'
-                    : 'text-[#747B78] dark:text-[#848D89]'
-                }`}
-              />
-              Costos financieros
-            </span>
-          </div>
-          <p className="font-num mt-2 text-lg font-bold tracking-tight text-[#1A1E1D] sm:text-xl dark:text-[#F2F1EC]">
-            {formatClp(kpis.costosFinancieros)}
-          </p>
+          </span>
         </button>
       </div>
 
-      {/* Discreet internal transfers note */}
+      {/* Discreet internal transfers pill */}
       {kpis.movimientosInternosCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E4DD] bg-[#EFECE5]/70 px-3.5 py-2 text-xs text-[#5C6360] dark:border-[#262E2B] dark:bg-[#191E1D] dark:text-[#969E9A]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#DCDCC8] bg-[#F7F2EA] px-4 py-2.5 text-xs text-[#54615B] dark:border-[#262E2B] dark:bg-[#191E1D] dark:text-[#969E9A]">
           <div className="flex items-center gap-2">
-            <ArrowRightLeft className="h-3.5 w-3.5 shrink-0 text-[#646B68] dark:text-[#848D89]" />
+            <ArrowRightLeft className="h-3.5 w-3.5 shrink-0 text-[#2E6F5F] dark:text-[#7BBFA6]" />
             <span>
               Se excluyeron{' '}
-              <strong className="font-num font-semibold text-[#1A1E1D] dark:text-[#F2F1EC]">
+              <strong className="font-num font-bold text-[#1F2D28] dark:text-[#F2EFE8]">
                 {kpis.movimientosInternosCount}
               </strong>{' '}
               traspasos internos (
-              <span className="font-num font-medium text-[#1A1E1D] dark:text-[#F2F1EC]">
+              <span className="font-num font-semibold text-[#1F2D28] dark:text-[#F2EFE8]">
                 {formatClp(kpis.movimientosInternosTotal)}
               </span>
               ) entre cuentas propias o línea de crédito.
@@ -244,7 +205,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
           <button
             type="button"
             onClick={() => onFilterCategory('movimientos_internos')}
-            className="font-semibold text-[#143D32] underline-offset-2 hover:underline dark:text-[#86D1B6]"
+            className="font-semibold text-[#2E6F5F] underline-offset-2 hover:underline dark:text-[#7BBFA6]"
           >
             Revisar
           </button>
